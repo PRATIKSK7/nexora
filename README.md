@@ -5,9 +5,55 @@
 
 ![ChatGPT Feedback](docs/screenshots/chatgpt-feedback.png)
 
+## 🌐 Live Deployment
+
+### Frontend
+https://nexora-pied-nu.vercel.app
+
+### Backend API
+https://nexora-backend-zr8q.onrender.com
+
+### Backend Health Check
+https://nexora-backend-zr8q.onrender.com/health
+
+### Deployment Architecture
+
+```text
+User
+   ↓
+Vercel — React/Vite Frontend
+   ↓
+Render — Express/Node Backend
+   ↓
+Neon — PostgreSQL Database
+```
+
+---
+
 **NEXORA** is a full-stack business operations platform designed for enterprises that need to unify their operations, inventory, and dispatches. It eliminates fragmented spreadsheets by tightly integrating Customer CRM, Inventory Management, and Stock Movements through transaction-safe Sales Challans, governed by strict Role-Based Access Control (RBAC).
 
 **Powered by:** React, TypeScript, Node.js, Express, Prisma, and PostgreSQL.
+
+---
+
+## 🔐 Test Credentials
+
+You can use the following demonstration accounts to evaluate the application's Role-Based Access Control (RBAC).
+
+- **Admin Account (Full Access)**
+  - **Email:** `admin@minierp.com`
+  - **Password:** `password`
+- **Sales Rep (CRM & Dispatches)**
+  - **Email:** `sales@minierp.com`
+  - **Password:** `password`
+- **Warehouse Manager (Inventory Only)**
+  - **Email:** `warehouse@minierp.com`
+  - **Password:** `password`
+- **Accountant (Read-Only)**
+  - **Email:** `accounts@minierp.com`
+  - **Password:** `password`
+
+*Note: These are seeded test credentials for evaluation purposes only.*
 
 ---
 
@@ -33,11 +79,7 @@
 
 ![System Users](docs/screenshots/authentication/role-selection.png)
 
-NEXORA operates on a secure, JWT-authenticated backend that strictly partitions data and capabilities across four distinct roles:
-- **Admin:** Full access across the entire platform.
-- **Sales:** Restricted to Customer CRM and dispatch creation.
-- **Warehouse:** Restricted to physical inventory and stock adjustments.
-- **Accounts:** Read-only oversight for auditing completed dispatches.
+NEXORA operates on a secure, JWT-authenticated backend that strictly partitions data and capabilities across four distinct roles.
 
 ---
 
@@ -58,7 +100,7 @@ Manage your B2B and B2C client relationships in one place.
 
 The master product catalog acts as the single source of truth for the warehouse.
 - **Live Metrics:** Instantly view Total Products, Total Stock, and critical Low Stock warnings.
-- **Detailed Items:** Track SKUs, categories, unit prices, and precise physical warehouse locations (e.g., Aisle 4, Shelf B).
+- **Detailed Items:** Track SKUs, categories, unit prices, and precise physical warehouse locations.
 - **Threshold Alerts:** Products falling below their configured minimum stock trigger automatic alerts.
 
 ---
@@ -142,23 +184,11 @@ Database Engine (PostgreSQL / Prisma ORM)
 
 The backend exposes a structured, validated REST API. Key endpoints include:
 
-**Authentication**
-- `POST /api/auth/login`
-
-**Customers**
-- `GET /api/customers` (Supports pagination and search)
-- `POST /api/customers`
-
-**Inventory & Products**
-- `GET /api/products`
-- `POST /api/products`
-
-**Stock Movements**
-- `POST /api/stock-movements`
-
-**Sales Challans**
-- `POST /api/challans` (Creates draft)
-- `PUT /api/challans/:id/confirm` (Executes atomic stock deduction)
+**Authentication:** `POST /api/auth/login`  
+**Customers:** `GET /api/customers`, `POST /api/customers`  
+**Inventory & Products:** `GET /api/products`, `POST /api/products`  
+**Stock Movements:** `POST /api/stock-movements`  
+**Sales Challans:** `POST /api/challans` (Creates draft), `PUT /api/challans/:id/confirm` (Executes atomic stock deduction)
 
 ---
 
@@ -174,23 +204,13 @@ Designed with a highly relational PostgreSQL schema using Prisma ORM:
 
 ---
 
-## 🧪 Testing & Validation
-
-The application relies on rigorous manual verification and API testing to ensure absolute reliability in business operations.
-
-- **Manual Verification:** Full end-to-end testing of the UI, including Role-Based Access Control and multi-step challan creation.
-- **Business Logic Verification:** Verified atomic stock deductions and negative-stock prevention via backend API testing.
-- **Build Verification:** Both the Vite frontend and TypeScript backend compile perfectly with zero errors.
-
----
-
 ## 🚀 API Testing with Postman
 
 A comprehensive Postman collection is included in the repository for technical evaluators to quickly interact with the API.
 
 **Location:** `postman/NEXORA_Case_Study.postman_collection.json`
 
-Please refer to the `docs/POSTMAN_GUIDE.md` for instructions on loading the environment variables and triggering the automated auth flows.
+Please refer to `docs/POSTMAN_GUIDE.md` for instructions on loading the environment variables and triggering the automated auth flows.
 
 ---
 
@@ -208,8 +228,9 @@ npm install
 # Set up your .env file
 npx prisma generate
 npx prisma db push
+npx tsx prisma/seed.ts
 npm run dev
-# Server will start on http://localhost:5001
+# Server will start on port 5001
 ```
 
 ### 2. Frontend Setup
@@ -218,7 +239,7 @@ cd ../frontend
 npm install
 # Set up your .env file
 npm run dev
-# Application will launch on http://localhost:5173
+# Application will launch on port 5173
 ```
 
 ---
@@ -235,9 +256,19 @@ Reference the provided example files to configure your environment safely:
 
 ## ☁️ Deployment
 
-**Status:** Deployment-ready with local setup and deployment instructions.
+**Frontend:** Vercel (Static Site with SPA rewrite configured in `vercel.json`)  
+**Backend:** Render (Node.js Web Service)  
+**Database:** Neon (Serverless PostgreSQL)  
 
 The repository includes a `backend/render.yaml` configuration file for zero-downtime deployment of the API to Render, and the frontend is fully optimized for edge-delivery platforms like Vercel or Netlify.
+
+---
+
+## ⚠️ Known Limitations
+
+- **Search:** The current global search uses simple SQL `ILIKE` clauses. A more robust implementation would use full-text search (e.g., PostgreSQL `tsvector` or Elasticsearch).
+- **Pagination:** Client-side routing is used in some tables instead of deep server-side cursor pagination for extreme datasets.
+- **Stock Deductions:** Multi-warehouse location routing is currently abstract; stock is deducted from a global pool rather than specific bins.
 
 ---
 
