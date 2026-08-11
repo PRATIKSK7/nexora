@@ -1,207 +1,263 @@
+![NEXORA](docs/screenshots/hero/nexora-banner.png)
+
 # NEXORA
-### Full-Stack Operations, Inventory & Sales Management System
+### Operations & Inventory Management Platform
 
-> A role-based business operations platform for managing customers, products, inventory, stock movements and sales challans with transaction-safe stock control.
+**NEXORA** is a full-stack business operations platform designed for enterprises that need to unify their operations, inventory, and dispatches. It eliminates fragmented spreadsheets by tightly integrating Customer CRM, Inventory Management, and Stock Movements through transaction-safe Sales Challans, governed by strict Role-Based Access Control (RBAC).
 
-[Architecture] [Features] [Business Logic] [API] [Setup]
-
-*(If screenshots are available, place a high-resolution dashboard screenshot here)*
+**Powered by:** React, TypeScript, Node.js, Express, Prisma, and PostgreSQL.
 
 ---
 
-## 📊 PROJECT AT A GLANCE
+## 📊 Project At A Glance
 
 | Area | Implementation |
 |------|----------------|
-| **Application Type** | Full-Stack Business Management System |
 | **Authentication** | JWT-based authentication |
-| **Authorization** | Role-Based Access Control |
-| **Roles** | Admin, Sales, Warehouse, Accounts |
-| **CRM** | Customer lifecycle & follow-ups |
-| **Inventory** | Product & stock management |
-| **Stock Control** | IN / OUT movement tracking |
-| **Sales** | Sales Challan workflow |
-| **Database** | PostgreSQL (Prisma ORM) |
-| **API** | REST (Express.js) |
-| **Frontend** | React 19, Vite, Tailwind CSS |
-| **PDF** | Sales Challan PDF export (jsPDF) |
-| **Deployment** | Not deployed — local submission path |
+| **Authorization** | Strict Role-Based Access Control (RBAC) |
+| **CRM** | Customer lifecycle management and follow-ups |
+| **Inventory** | Product, warehouse location, and stock management |
+| **Stock Control** | Immutable IN/OUT movement tracking |
+| **Sales** | Multi-state Sales Challan workflow |
+| **Business Logic** | Transaction-safe, atomic stock deduction |
+| **API** | REST APIs with payload validation |
+| **Documentation** | Extensive README + Postman Collection |
 
 ---
 
-## 🎯 WHY THIS PROJECT
+## ✨ Feature Showcase
 
-Many small and medium-sized enterprises (SMEs) struggle with fragmented operations. They often use isolated spreadsheets or disjointed tools to manage their customers, warehouse inventory, stock ledger, and sales dispatches. 
+### 🔐 Authentication & Role-Based Access
 
-This leads to critical operational failures: stock going into negative balances, sales teams selling products that aren't available, warehouse teams losing track of inbound shipments, and finance losing historical pricing data.
+![System Users](docs/screenshots/authentication/role-selection.png)
 
-**NEXORA** solves this by unifying the entire business pipeline into a single, transactional platform. By connecting the Customer CRM directly to Inventory through atomic Sales Challans, and enforcing strict Role-Based Access Control, the platform ensures that the Sales team can only draft what the Warehouse can fulfill, and historical pricing is mathematically preserved forever.
+NEXORA operates on a secure, JWT-authenticated backend that strictly partitions data and capabilities across four distinct roles:
+- **Admin:** Full access across the entire platform.
+- **Sales:** Restricted to Customer CRM and dispatch creation.
+- **Warehouse:** Restricted to physical inventory and stock adjustments.
+- **Accounts:** Read-only oversight for auditing completed dispatches.
 
 ---
-
-## 🚀 WHAT I BUILT
-
-### 🔐 Role-Based Access
-Four strictly segregated operational roles with authenticated JWT access:
-- **Admin**: Full access across the entire platform.
-- **Sales**: Customer management and Challan creation.
-- **Warehouse**: Product catalog and physical stock movements.
-- **Accounts**: Read-only oversight of customers, inventory, and completed challans.
 
 ### 👥 Customer CRM
-- Customer profiles with business names
-- GST information and address tracking
-- Customer type categorization (Retail/Wholesale)
-- Lead / Active / Inactive lifecycle status
-- Actionable follow-up dates and notes
-- Backend-driven search and pagination
 
-### 📦 Product & Inventory
-- Unified product creation
-- SKU and Category management
-- Dynamic pricing logic
-- Current stock visibility
-- Minimum-stock threshold alerts
-- Warehouse location mapping
+![Customer CRM](docs/screenshots/crm/customers.png)
 
-### 🔄 Stock Movement Ledger
-- Dedicated IN / OUT stock tracking
-- Absolute quantity tracking with manual reasoning
-- Immutable created-by and timestamp auditing
-- Real-time low-stock visibility
-- **Atomic negative-stock prevention**
-
-### 🧾 Sales Challan Workflow
-- Rapid customer selection
-- Multi-product line items with quantities
-- Automatic sequential challan numbering
-- **Draft mode**: Plan dispatch without affecting physical stock
-- **Confirmed mode**: Atomic database transaction deducting live stock
-- **Insufficient Stock Handling**: Prevents confirming impossible orders
-- **Product Snapshots**: Permanently locks the product name, SKU, and unit price at the exact moment of confirmation.
-
-### 📄 PDF Export
-A completely custom, **Premium Logistics Business Report** PDF engine using `jsPDF`. It generates high-resolution, multi-page dispatch documents featuring dynamic color-coded badges, embedded warehouse logistics background imagery, watermarks, and accurate mathematical totals based purely on historical snapshots.
+Manage your B2B and B2C client relationships in one place.
+- **Unified List:** Searchable, paginated table of all business contacts.
+- **Detailed Profiles:** Store GST information, addresses, and customer types (Retail/Wholesale).
+- **Lifecycle Tracking:** Categorize customers as Leads, Active, or Inactive.
 
 ---
 
-## 📸 SCREENSHOT SHOWCASE & REQUIRED CAPTURES
+### 📦 Product & Inventory Management
 
-*(For the case study evaluation, the following screens should be captured and placed in a `docs/screenshots` folder)*
+![Inventory Dashboard](docs/screenshots/inventory/inventory-dashboard.png)
 
-### 1. Login / Role Selection
-`![Role-Based Login](docs/screenshots/login.png)`
-*Four operational roles are clearly presented from the login interface, while authentication and authorization remain strictly backend-controlled via JWT.*
-
-### 2. Admin Dashboard
-`![Admin Dashboard](docs/screenshots/admin-dashboard.png)`
-*The central hub providing a high-level overview of total customers, stock health, and recent challan activity.*
-
-### 3. Sales Dashboard
-`![Sales Dashboard](docs/screenshots/sales-dashboard.png)`
-*A tailored view restricting access strictly to CRM and dispatch metrics.*
-
-### 4. Warehouse Dashboard
-`![Warehouse Dashboard](docs/screenshots/warehouse-dashboard.png)`
-*Focused entirely on physical inventory, highlighting low-stock alerts and recent movements.*
-
-### 5. Customer CRM
-`![Customer CRM](docs/screenshots/customer-crm.png)`
-*Paginated table view of all business contacts, sortable and searchable via the backend.*
-
-### 6. Customer Detail
-`![Customer Detail](docs/screenshots/customer-detail.png)`
-*In-depth CRM profile highlighting GST numbers, follow-up dates, and active notes.*
-
-### 7. Inventory Dashboard
-`![Inventory Dashboard](docs/screenshots/inventory-dashboard.png)`
-*The master product catalog showing live stock vs. minimum thresholds.*
-
-### 8. Stock Movement Log
-`![Stock Movement Log](docs/screenshots/stock-movement.png)`
-*An immutable ledger of every IN/OUT transaction, preventing silent inventory loss.*
-
-### 9. Sales Challan Builder
-`![Sales Challan Builder](docs/screenshots/challan-builder.png)`
-*Drafting a new dispatch by combining active customers with available inventory.*
-
-### 10. Confirmed Challan
-`![Confirmed Challan](docs/screenshots/confirmed-challan.png)`
-*An executed challan showing locked product snapshots and successful stock deduction.*
-
-### 11. Generated PDF Export
-`![Generated PDF](docs/screenshots/generated-pdf.png)`
-*The premium, stylized logistics document generated entirely client-side via jsPDF.*
+The master product catalog acts as the single source of truth for the warehouse.
+- **Live Metrics:** Instantly view Total Products, Total Stock, and critical Low Stock warnings.
+- **Detailed Items:** Track SKUs, categories, unit prices, and precise physical warehouse locations (e.g., Aisle 4, Shelf B).
+- **Threshold Alerts:** Products falling below their configured minimum stock trigger automatic alerts.
 
 ---
 
-## ⚙️ COMPLETE BUSINESS FLOW
+### 🔄 Stock Movement
 
-The following diagram illustrates the transactional flow of a Sales Challan and how atomic stock control is enforced.
+![Record Movement](docs/screenshots/stock-movement/movement-log.png)
 
-```mermaid
-flowchart TD
-    A[User Login] --> B{Role}
-    B --> C[Admin]
-    B --> D[Sales]
-    B --> E[Warehouse]
-    B --> F[Accounts]
+An immutable ledger ensuring zero silent inventory loss.
+- **Action Auditing:** Every time stock enters (IN) or leaves (OUT), a permanent record is created.
+- **Granular Details:** Captures the exact quantity changed, the reason (e.g., "DAMAGED PRODUCT"), the user who authorized it, and the precise timestamp.
 
-    D --> G[Customer CRM]
-    G --> H[Select Customer]
+---
 
-    H --> I[Create Sales Challan]
-    I --> J[Add Multiple Products]
-    J --> K[Save Draft]
+### 🧾 Sales Challans
 
-    K --> L{Confirm Challan?}
+**Challan Dashboard**
+![Challan List](docs/screenshots/challans/challan-draft.png)
 
-    L -->|No| M[Stock Unchanged]
-    L -->|Yes| N[Validate Stock]
+**Confirmed Dispatch**
+![Confirmed Challan](docs/screenshots/challans/challan-confirmed.png)
 
-    N -->|Insufficient| O[Reject Transaction]
-    N -->|Available| P[Atomic Stock Deduction]
+The dispatch engine seamlessly connects the CRM to the Warehouse.
+- **Drafting:** Sales reps can select a customer, add multiple products with quantities, and save as a `DRAFT`—planning the dispatch without affecting physical stock.
+- **Execution:** Once ready, the challan is `CONFIRMED`.
+- **Product Snapshots:** Upon confirmation, the exact product details (Name, SKU, Unit Price) are permanently locked into the Challan record, preserving historical pricing even if the master product is later modified.
 
-    P --> Q[Create OUT Movement]
-    Q --> R[Confirmed Challan]
-    R --> S[Product Snapshot Preserved]
-    S --> T[Export PDF]
+---
+
+### 📄 Professional Sales Challan PDF
+
+![Generated PDF](docs/screenshots/pdf/sales-challan-pdf.png)
+
+- **Client-Side Generation:** Generates high-resolution, multi-page dispatch documents using `jsPDF`.
+- **Premium Design:** Features dynamic color-coded badges, embedded background imagery, and watermarks.
+- **Accurate Mathematics:** Totals and summaries are calculated based entirely on the historical, immutable snapshots captured during confirmation.
+
+---
+
+## ⚙️ Complete Business Workflow
+
+```text
+Customer
+   ↓
+Product Selection
+   ↓
+Create Challan
+   ↓
+Draft (No stock affected)
+   ↓
+Confirm Request
+   ↓
+Validate Stock (Are there enough units?)
+   ↓
+Deduct Stock (Atomic Transaction)
+   ↓
+Record Stock Movement (Immutable Audit)
+   ↓
+Generate Challan PDF
 ```
 
 ---
 
-## 🛠️ LOCAL SETUP INSTRUCTIONS
+## 🏗️ Technical Architecture
+
+```text
+Frontend (React 19 / Vite / TailwindCSS / TypeScript)
+   ↓
+REST API (Node.js / Express.js)
+   ↓
+Security Layer (JWT Authentication / RBAC Middleware)
+   ↓
+Business Logic (Services / Controllers)
+   ↓
+Database Engine (PostgreSQL / Prisma ORM)
+```
+
+---
+
+## 🔌 Core API Endpoints
+
+The backend exposes a structured, validated REST API. Key endpoints include:
+
+**Authentication**
+- `POST /api/auth/login`
+
+**Customers**
+- `GET /api/customers` (Supports pagination and search)
+- `POST /api/customers`
+
+**Inventory & Products**
+- `GET /api/products`
+- `POST /api/products`
+
+**Stock Movements**
+- `POST /api/stock-movements`
+
+**Sales Challans**
+- `POST /api/challans` (Creates draft)
+- `PUT /api/challans/:id/confirm` (Executes atomic stock deduction)
+
+---
+
+## 🗄️ Database Model
+
+Designed with a highly relational PostgreSQL schema using Prisma ORM:
+- **User:** Authentication credentials and role mapping.
+- **Customer:** CRM profiles and business details.
+- **Product:** Master inventory catalog and pricing.
+- **StockMovement:** The immutable ledger of stock changes tied to users and products.
+- **Challan:** The parent dispatch record tied to a customer.
+- **ChallanItem:** The child records holding **snapshot data** (locked pricing/names) and quantities.
+
+---
+
+## 🧪 Testing & Validation
+
+The application relies on rigorous manual verification and API testing to ensure absolute reliability in business operations.
+
+- **Manual Verification:** Full end-to-end testing of the UI, including Role-Based Access Control and multi-step challan creation.
+- **Business Logic Verification:** Verified atomic stock deductions and negative-stock prevention via backend API testing.
+- **Build Verification:** Both the Vite frontend and TypeScript backend compile perfectly with zero errors.
+
+---
+
+## 🚀 API Testing with Postman
+
+A comprehensive Postman collection is included in the repository for technical evaluators to quickly interact with the API.
+
+**Location:** `postman/NEXORA_Case_Study.postman_collection.json`
+
+Please refer to the `docs/POSTMAN_GUIDE.md` for instructions on loading the environment variables and triggering the automated auth flows.
+
+---
+
+## 💻 Local Setup
 
 ### Prerequisites
 - Node.js (v18+)
 - PostgreSQL (Running locally)
 
-### 1. Database Setup
+### 1. Database & Backend Setup
 ```bash
-cd backend
+git clone https://github.com/PRATIKSK7/nexora.git
+cd nexora/backend
 npm install
-# Set up your .env file with your local DATABASE_URL
+# Set up your .env file
 npx prisma generate
 npx prisma db push
-```
-
-### 2. Start the Backend
-```bash
-cd backend
 npm run dev
 # Server will start on http://localhost:5001
 ```
 
-### 3. Start the Frontend
+### 2. Frontend Setup
 ```bash
-cd frontend
+cd ../frontend
 npm install
+# Set up your .env file
 npm run dev
 # Application will launch on http://localhost:5173
 ```
 
-### 4. Postman API Testing
-A complete API collection is located in `postman/NEXORA_Case_Study.postman_collection.json`. Import this along with the environment file into Postman to run automated tests against the business logic. See `docs/POSTMAN_GUIDE.md` for details.
+---
+
+## 🔐 Environment Variables
+
+Reference the provided example files to configure your environment safely:
+- `backend/.env.example`
+- `frontend/.env.example`
+
+*Note: All secret keys, JWT secrets, and database passwords are omitted from version control.*
+
+---
+
+## ☁️ Deployment
+
+**Status:** Deployment-ready with local setup and deployment instructions.
+
+The repository includes a `backend/render.yaml` configuration file for zero-downtime deployment of the API to Render, and the frontend is fully optimized for edge-delivery platforms like Vercel or Netlify.
+
+---
+
+## 💡 What This Project Demonstrates
+
+For technical recruiters and engineering managers, this project highlights:
+- **Full-Stack Competency:** Seamless integration between a React frontend and a Node.js API.
+- **Relational Data Modeling:** Designing schemas that support complex business relationships.
+- **Security-First Mindset:** Implementing robust JWT authentication and strict RBAC.
+- **Transaction Safety:** Handling critical database operations (like stock deduction) using atomic transactions.
+- **Clean Code Architecture:** Separating concerns across routes, controllers, and services.
+- **Professional Documentation:** Delivering a product that is easy to understand, test, and deploy.
+
+---
+
+## 🧠 Engineering Highlights
+
+### Preventing Negative Inventory
+The backend uses a strict validation check during the Challan confirmation phase. If a user attempts to confirm a dispatch for 10 items when only 8 are available, the transaction is immediately rolled back and an `Insufficient Stock` error is returned, preventing the database from ever recording a negative value.
+
+### Historical Product Snapshots
+Prices change. If a product costs ₹100 today and ₹120 tomorrow, old invoices must not update dynamically. NEXORA solves this by copying the product's Name, SKU, and Unit Price into the `ChallanItem` record at the exact moment of confirmation, creating an immutable historical snapshot.
 
 ---
 
@@ -212,21 +268,6 @@ A complete API collection is located in `postman/NEXORA_Case_Study.postman_colle
 B.Tech — Artificial Intelligence & Machine Learning  
 Dayananda Sagar University
 
-AI/ML-focused engineering student passionate about building practical software systems that solve real-world problems. My work combines Artificial Intelligence, backend engineering, full-stack development, and data-driven applications, with a strong focus on turning ideas into working products.
+I am an AI/ML-focused engineering student deeply interested in building practical, full-stack software systems that solve real-world problems. NEXORA represents my dedication to clean architecture, reliable business logic, and exceptional user experiences.
 
-### Engineering Approach
-
-NEXORA reflects my approach to full-stack engineering: combining a clean user experience with reliable backend business logic, structured APIs, database relationships, authentication, authorization, and transaction-safe inventory operations.
-
-**GitHub**: [Add GitHub Profile]  
-**LinkedIn**: [Add LinkedIn Profile]  
-**Email**: [Add Professional Email]  
-
----
-
-### Built by Pratik S Kanoj
-
-B.Tech — Artificial Intelligence & Machine Learning  
-Dayananda Sagar University
-
-*Designed and developed as a Full Stack Developer Case Study.*
+**GitHub:** [PRATIKSK7](https://github.com/PRATIKSK7)
