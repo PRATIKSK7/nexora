@@ -37,9 +37,9 @@ const Dashboard: React.FC = () => {
     setLoading(true);
     try {
       const [custRes, prodRes, chalRes] = await Promise.all([
-        api.get('/customers?limit=100'),
-        api.get('/products?limit=1000'),
-        api.get('/challans?limit=100')
+        api.get('/customers?limit=100').catch(() => ({ data: { data: [] } })),
+        api.get('/products?limit=1000').catch(() => ({ data: { data: [] } })),
+        api.get('/challans?limit=100').catch(() => ({ data: { data: [] } }))
       ]);
 
       const customers = custRes.data.data || [];

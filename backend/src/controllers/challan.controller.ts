@@ -124,7 +124,7 @@ export const getChallans = async (req: Request, res: Response, next: NextFunctio
         skip,
         take: limit,
         orderBy: { createdAt: 'desc' },
-        include: { items: true, customer: true }
+        include: { items: true, customer: true, user: { select: { name: true, email: true } } }
       }),
       prisma.challan.count({ where }),
     ]);
@@ -143,7 +143,7 @@ export const getChallanById = async (req: Request, res: Response, next: NextFunc
     const { id } = req.params;
     const challan = await prisma.challan.findUnique({
       where: { id: parseInt(id as string) },
-      include: { items: true, customer: true }
+      include: { items: true, customer: true, user: { select: { name: true, email: true } } }
     });
 
     if (!challan) {

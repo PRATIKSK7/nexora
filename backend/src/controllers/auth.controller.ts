@@ -5,10 +5,10 @@ import prisma from '../db';
 
 export const login = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const { email, password } = req.body;
+    const { email, password, role } = req.body;
     
-    if (!email || !password) {
-      res.status(400).json({ error: 'Email and password are required' });
+    if (!email || !password || !role) {
+      res.status(400).json({ error: 'Email, password, and role are required' });
       return;
     }
 
@@ -21,6 +21,11 @@ export const login = async (req: Request, res: Response, next: NextFunction): Pr
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       res.status(401).json({ error: 'Invalid credentials' });
+      return;
+    }
+
+    if (user.role !== role) {
+      res.status(403).json({ error: 'Selected role does not match this account.' });
       return;
     }
 

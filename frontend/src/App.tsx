@@ -28,15 +28,16 @@ const App: React.FC = () => {
               </ProtectedRoute>
             }>
               <Route index element={<Dashboard />} />
-              <Route path="customers" element={<Customers />} />
-              <Route path="customers/:id" element={<CustomerDetail />} />
-              <Route path="inventory" element={<Inventory />} />
-              <Route path="products" element={<Navigate to="/inventory" replace />} />
-              <Route path="sales" element={<Navigate to="/challans" replace />} />
-              <Route path="challans" element={<Challans />} />
-              <Route path="challans/new" element={<ChallanBuilder />} />
-              <Route path="challans/:id" element={<ChallanDetail />} />
+              <Route path="customers" element={<ProtectedRoute allowedRoles={['ADMIN', 'SALES', 'ACCOUNTS']}><Customers /></ProtectedRoute>} />
+              <Route path="customers/:id" element={<ProtectedRoute allowedRoles={['ADMIN', 'SALES', 'ACCOUNTS']}><CustomerDetail /></ProtectedRoute>} />
+              <Route path="inventory" element={<ProtectedRoute allowedRoles={['ADMIN', 'SALES', 'WAREHOUSE']}><Inventory /></ProtectedRoute>} />
+              <Route path="products" element={<ProtectedRoute allowedRoles={['ADMIN', 'SALES', 'WAREHOUSE']}><Navigate to="/inventory" replace /></ProtectedRoute>} />
+              <Route path="sales" element={<ProtectedRoute allowedRoles={['ADMIN', 'SALES', 'ACCOUNTS']}><Navigate to="/challans" replace /></ProtectedRoute>} />
+              <Route path="challans" element={<ProtectedRoute allowedRoles={['ADMIN', 'SALES', 'ACCOUNTS']}><Challans /></ProtectedRoute>} />
+              <Route path="challans/new" element={<ProtectedRoute allowedRoles={['ADMIN', 'SALES']}><ChallanBuilder /></ProtectedRoute>} />
+              <Route path="challans/:id" element={<ProtectedRoute allowedRoles={['ADMIN', 'SALES', 'ACCOUNTS']}><ChallanDetail /></ProtectedRoute>} />
               <Route path="users" element={<ProtectedRoute allowedRoles={['ADMIN']}><Users /></ProtectedRoute>} />
+
             </Route>
             
             <Route path="*" element={<Navigate to="/" replace />} />

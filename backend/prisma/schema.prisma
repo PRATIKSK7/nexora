@@ -33,6 +33,8 @@ model User {
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  stockMovements StockMovement[]
+  challans  Challan[]
 }
 
 model Customer {
@@ -46,6 +48,7 @@ model Customer {
   address      String?
   status       String   @default("Lead")
   followUpDate DateTime?
+  notes        String?  @db.Text
   createdBy    Int      // Added createdBy
 
   createdAt    DateTime @default(now())
@@ -88,6 +91,7 @@ model StockMovement {
   movementType    MovementType // Changed from 'type'
   reason          String
   createdBy       Int          // User ID
+  user            User         @relation(fields: [createdBy], references: [id])
   timestamp       DateTime     @default(now()) // Changed from 'createdAt'
 }
 
@@ -99,6 +103,7 @@ model Challan {
   totalQuantity  Int
   status         ChallanStatus @default(DRAFT)
   createdBy      Int
+  user           User          @relation(fields: [createdBy], references: [id])
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 

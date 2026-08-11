@@ -19,6 +19,8 @@ interface Customer {
   customerType: string;
   status: string;
   address: string | null;
+  followUpDate: string | null;
+  notes: string | null;
 }
 
 const Customers: React.FC = () => {
@@ -40,7 +42,7 @@ const Customers: React.FC = () => {
   
   // Form State
   const initialForm = {
-    name: '', mobile: '', email: '', businessName: '', gstNumber: '', customerType: 'Retail', status: 'Lead', address: ''
+    name: '', mobile: '', email: '', businessName: '', gstNumber: '', customerType: 'Retail', status: 'Lead', address: '', followUpDate: '', notes: ''
   };
   const [formData, setFormData] = useState(initialForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -91,7 +93,9 @@ const Customers: React.FC = () => {
       gstNumber: (c as any).gstNumber || '',
       customerType: c.customerType,
       status: c.status,
-      address: c.address || ''
+      address: c.address || '',
+      followUpDate: c.followUpDate ? c.followUpDate.split('T')[0] : '',
+      notes: c.notes || ''
     });
     setIsSlideOverOpen(true);
   };
@@ -330,7 +334,17 @@ const Customers: React.FC = () => {
 
             <div>
               <label className="block text-sm font-medium text-slate-300 mb-1.5">Address</label>
-              <textarea rows={3} value={formData.address} onChange={e => setFormData({...formData, address: e.target.value})} className="w-full glass-input resize-none" />
+              <textarea rows={2} value={formData.address} onChange={e => setFormData({...formData, address: e.target.value})} className="w-full glass-input resize-none" />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-300 mb-1.5">Follow-up Date</label>
+              <input type="date" value={formData.followUpDate} onChange={e => setFormData({...formData, followUpDate: e.target.value})} className="w-full glass-input" />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-300 mb-1.5">Notes</label>
+              <textarea rows={3} value={formData.notes} onChange={e => setFormData({...formData, notes: e.target.value})} className="w-full glass-input resize-none" />
             </div>
           </div>
 

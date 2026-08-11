@@ -14,6 +14,7 @@ import customerRoutes from './routes/customer.routes';
 import productRoutes from './routes/product.routes';
 import challanRoutes from './routes/challan.routes';
 import userRoutes from './routes/user.routes';
+import stockMovementRoutes from './routes/stockMovement.routes';
 
 import { errorHandler } from './middlewares/error.middleware';
 
@@ -22,6 +23,7 @@ app.use('/api/customers', customerRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/challans', challanRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/stock-movements', stockMovementRoutes);
 
 app.get('/health', (req: Request, res: Response) => {
   res.status(200).json({ status: 'ok', message: 'Backend is running!' });

@@ -9,6 +9,7 @@ import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { LoadingSkeleton } from '../components/ui/LoadingSkeleton';
 import { formatCurrency } from '../utils/currency';
+import { generateChallanPDF } from '../utils/pdfGenerator';
 
 interface ChallanItem {
   id: number;
@@ -35,6 +36,10 @@ interface Challan {
   status: 'DRAFT' | 'CONFIRMED' | 'CANCELLED';
   createdBy: number;
   createdAt: string;
+  user?: {
+    name: string;
+    email: string;
+  };
   items: ChallanItem[];
 }
 
@@ -121,9 +126,15 @@ const ChallanDetail: React.FC = () => {
               </Badge>
             </h1>
             <p className="text-sm text-slate-400 tracking-wide mt-1">Created on {new Date(challan.createdAt).toLocaleString()}</p>
+            {challan.user && (
+              <p className="text-sm text-slate-400 tracking-wide mt-0.5">Created By: <span className="text-slate-300 font-medium">{challan.user.name}</span></p>
+            )}
           </div>
         </div>
         <div className="flex items-center gap-3">
+          <Button onClick={() => generateChallanPDF(challan)} className="bg-slate-700 hover:bg-slate-600 text-white border-slate-600/50 shadow-[0_2px_10px_rgba(0,0,0,0.2)]" leftIcon={<FileText size={16} />}>
+            Export PDF
+          </Button>
           {canEdit && challan.status === 'DRAFT' && (
             <Button onClick={confirmChallan} className="bg-emerald-600 hover:bg-emerald-500 text-white shadow-glow-emerald border-emerald-400/30" leftIcon={<CheckCircle size={16} />}>
               Confirm Challan

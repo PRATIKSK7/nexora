@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import { useToast } from '../context/ToastContext';
-import { ArrowLeft, Calendar, Mail, Phone, MapPin, Building2, User, CheckCircle, Clock } from 'lucide-react';
+import { ArrowLeft, Calendar, Mail, Phone, MapPin, Building2, User, CheckCircle, Clock, FileText } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
@@ -24,7 +24,9 @@ interface Customer {
   customerType: string;
   status: string;
   address: string | null;
+  gstNumber: string | null;
   followUpDate: string | null;
+  notes: string | null;
   createdAt: string;
   followUps: FollowUp[];
 }
@@ -140,6 +142,27 @@ const CustomerDetail: React.FC = () => {
                 <div>
                   <p className="text-[10px] text-slate-500 uppercase tracking-wider">Address</p>
                   <p className="text-sm text-slate-200">{customer.address || '-'}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <div className="text-amber-400 mt-0.5 font-bold px-1 text-xs">GST</div>
+                <div>
+                  <p className="text-[10px] text-slate-500 uppercase tracking-wider">GST Number</p>
+                  <p className="text-sm text-slate-200">{customer.gstNumber || 'Not provided'}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Calendar size={16} className="text-purple-400 mt-0.5" />
+                <div>
+                  <p className="text-[10px] text-slate-500 uppercase tracking-wider">Follow-up Date</p>
+                  <p className="text-sm text-slate-200">{customer.followUpDate ? new Date(customer.followUpDate).toLocaleDateString() : 'None set'}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <FileText size={16} className="text-indigo-400 mt-0.5" />
+                <div>
+                  <p className="text-[10px] text-slate-500 uppercase tracking-wider">Notes</p>
+                  <p className="text-sm text-slate-200 whitespace-pre-wrap">{customer.notes || 'No notes available'}</p>
                 </div>
               </div>
             </div>

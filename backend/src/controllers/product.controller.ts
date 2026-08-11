@@ -5,20 +5,31 @@ import { AuthRequest } from '../middlewares/auth.middleware';
 // Create a new product
 export const createProduct = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const product = await prisma.product.create({
-      data: req.body,
-    });
+    const { name, sku, category, unitPrice, currentStock, minStockAlert, location } = req.body;
     
-    // Log initial stock as a movement if greater than 0
-    if (product.currentStock > 0) {
-      await prisma.stockMovement.create({
-        data: {
-          productId: product.id,
-          quantityChanged: product.currentStock,
-          movementType: 'IN',
-          reason: 'Initial Stock',
-          createdBy: req.user?.userId || 1,
-        }
+    let product;
+
+    if (currentStock > 0) {
+      product = await prisma.$transaction(async (tx) => {
+        const prod = await tx.product.create({
+          data: { name, sku, category, unitPrice, currentStock, minStockAlert, location }
+        });
+        
+        await tx.stockMovement.create({
+          data: {
+            productId: prod.id,
+            quantityChanged: prod.currentStock,
+            movementType: 'IN',
+            reason: 'Opening stock',
+            createdBy: req.user?.userId || 1,
+          }
+        });
+        
+        return prod;
+      });
+    } else {
+      product = await prisma.product.create({
+        data: { name, sku, category, unitPrice, currentStock, minStockAlert, location }
       });
     }
 
@@ -54,14 +65,20 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
       where.category = category;
     }
 
-    // For Prisma, filtering currentStock <= minStockAlert across columns requires either raw queries or 
-    // post-fetching JS filter. We'll fetch all matching standard where, filter if lowStock, then paginate.
+    const stockStatus = req.query.stockStatus as string;
+
     let products = await prisma.product.findMany({
       where,
       orderBy: { createdAt: 'desc' },
     });
 
-    if (lowStock) {
+    if (stockStatus === 'OUT_OF_STOCK') {
+      products = products.filter(p => p.currentStock === 0);
+    } else if (stockStatus === 'LOW_STOCK') {
+      products = products.filter(p => p.currentStock > 0 && p.currentStock <= p.minStockAlert);
+    } else if (stockStatus === 'IN_STOCK') {
+      products = products.filter(p => p.currentStock > p.minStockAlert);
+    } else if (lowStock) {
       products = products.filter(p => p.currentStock <= p.minStockAlert);
     }
 
@@ -82,18 +99,12 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
   }
 };
 
-// Update product (including manual stock adjustment)
+// Update product metadata (strictly disallows stock modification)
 export const updateProduct = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
     const { id } = req.params;
-    const { name, sku, category, unitPrice, currentStock, minStockAlert, location, reason } = req.body;
+    const { name, sku, category, unitPrice, minStockAlert, location } = req.body;
     
-    if (currentStock < 0) {
-      res.status(400).json({ error: 'Negative stock is not allowed. currentStock must be >= 0.' });
-      return;
-    }
-
-    // Check if stock changed
     const existing = await prisma.product.findUnique({ where: { id: parseInt(id as string) } });
     if (!existing) {
       res.status(404).json({ error: 'Product not found' });
@@ -102,21 +113,8 @@ export const updateProduct = async (req: AuthRequest, res: Response, next: NextF
 
     const product = await prisma.product.update({
       where: { id: parseInt(id as string) },
-      data: { name, sku, category, unitPrice, currentStock, minStockAlert, location },
+      data: { name, sku, category, unitPrice, minStockAlert, location },
     });
-
-    if (existing.currentStock !== currentStock) {
-      const diff = currentStock - existing.currentStock;
-      await prisma.stockMovement.create({
-        data: {
-          productId: product.id,
-          quantityChanged: Math.abs(diff),
-          movementType: diff > 0 ? 'IN' : 'OUT',
-          reason: reason || 'Manual Adjustment',
-          createdBy: req.user?.userId || 1,
-        }
-      });
-    }
 
     res.status(200).json(product);
   } catch (error) {
@@ -131,6 +129,11 @@ export const getStockMovements = async (req: Request, res: Response, next: NextF
     const movements = await prisma.stockMovement.findMany({
       where: { productId: parseInt(id as string) },
       orderBy: { timestamp: 'desc' },
+      include: {
+        user: {
+          select: { name: true, role: true }
+        }
+      }
     });
     res.status(200).json(movements);
   } catch (error) {
@@ -190,6 +193,73 @@ export const createStockMovement = async (req: AuthRequest, res: Response, next:
     ]);
 
     res.status(201).json(movement);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getProductStats = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const products = await prisma.product.findMany();
+    let totalStock = 0;
+    let lowStockCount = 0;
+    let outOfStockCount = 0;
+    const lowStockProducts: any[] = [];
+
+    products.forEach(p => {
+      totalStock += p.currentStock;
+      if (p.currentStock === 0) outOfStockCount++;
+      else if (p.currentStock <= p.minStockAlert) {
+        lowStockCount++;
+        lowStockProducts.push(p);
+      }
+    });
+
+    res.status(200).json({
+      totalProducts: products.length,
+      totalStock,
+      lowStock: lowStockCount,
+      outOfStock: outOfStockCount,
+      lowStockProducts
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getProductById = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const product = await prisma.product.findUnique({
+      where: { id: parseInt(id as string) }
+    });
+    
+    if (!product) {
+      res.status(404).json({ error: 'Product not found' });
+      return;
+    }
+    
+    res.status(200).json(product);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAllStockMovements = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const movements = await prisma.stockMovement.findMany({
+      orderBy: { timestamp: 'desc' },
+      take: 50,
+      include: {
+        product: {
+          select: { name: true, sku: true }
+        },
+        user: {
+          select: { name: true, role: true }
+        }
+      }
+    });
+    res.status(200).json(movements);
   } catch (error) {
     next(error);
   }

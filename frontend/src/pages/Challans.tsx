@@ -32,6 +32,10 @@ interface Challan {
     businessName: string | null;
     address: string | null;
   };
+  user?: {
+    name: string;
+    email: string;
+  };
 }
 
 // Custom hook to handle clicks outside the action menu
@@ -228,7 +232,8 @@ const Challans: React.FC = () => {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-300">
-                      {new Date(c.createdAt).toLocaleDateString()}
+                      <div>{new Date(c.createdAt).toLocaleDateString()}</div>
+                      {c.user && <div className="text-[10px] text-slate-500 mt-0.5">By {c.user.name}</div>}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-white">{c.totalQuantity} units</div>

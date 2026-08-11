@@ -72,12 +72,12 @@ const NavCard = ({ title, microLabel, metadata, icon: Icon, bgImage, themeColor,
       >
         {/* Full Card Background Image */}
         <div 
-          className={`absolute inset-0 z-0 bg-center bg-cover transition-all duration-500 ${isActive ? 'opacity-55 scale-100' : 'opacity-40 grayscale-[20%] scale-[1.03] group-hover:scale-100 group-hover:opacity-50'}`}
+          className={`absolute inset-0 z-0 bg-center bg-cover transition-all duration-500 ${isActive ? 'opacity-70 scale-100' : 'opacity-50 grayscale-[20%] scale-[1.03] group-hover:scale-100 group-hover:opacity-60'}`}
           style={{ backgroundImage: `url(${bgImage})` }}
         />
         
         {/* Global Dark Overlay to ensure readability across the entire card */}
-        <div className={`absolute inset-0 z-0 bg-[#030814] ${isActive ? 'opacity-40' : 'opacity-55 group-hover:opacity-45'} transition-opacity duration-300`} />
+        <div className={`absolute inset-0 z-0 bg-[#030814] ${isActive ? 'opacity-30' : 'opacity-45 group-hover:opacity-35'} transition-opacity duration-300`} />
 
         {/* Content */}
         <div className="relative z-20 flex flex-col justify-center h-full p-4 w-full">

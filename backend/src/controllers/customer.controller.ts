@@ -5,8 +5,7 @@ import { AuthRequest } from '../middlewares/auth.middleware';
 // Create a new customer
 export const createCustomer = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const { notes, ...restBody } = req.body;
-    const data = { ...restBody, createdBy: req.user?.userId || 1 };
+    const data = { ...req.body, createdBy: req.user?.userId || 1 };
     
     if (data.followUpDate) {
       data.followUpDate = new Date(data.followUpDate).toISOString();
@@ -15,15 +14,7 @@ export const createCustomer = async (req: AuthRequest, res: Response, next: Next
     }
 
     const customer = await prisma.customer.create({
-      data: {
-        ...data,
-        followUps: notes ? {
-          create: {
-            notes,
-            createdBy: req.user?.userId || 1
-          }
-        } : undefined
-      },
+      data
     });
     res.status(201).json(customer);
   } catch (error) {
@@ -113,8 +104,7 @@ export const getCustomerById = async (req: Request, res: Response, next: NextFun
 export const updateCustomer = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const { id } = req.params;
-    const { notes, ...restBody } = req.body;
-    const data = { ...restBody };
+    const data = { ...req.body };
     
     if (data.followUpDate) {
       data.followUpDate = new Date(data.followUpDate).toISOString();
@@ -124,15 +114,7 @@ export const updateCustomer = async (req: Request, res: Response, next: NextFunc
 
     const customer = await prisma.customer.update({
       where: { id: parseInt(id as string) },
-      data: {
-        ...data,
-        followUps: notes ? {
-          create: {
-            notes,
-            createdBy: (req as any).user?.userId || 1
-          }
-        } : undefined
-      },
+      data,
     });
 
     res.status(200).json(customer);
