@@ -3,6 +3,8 @@
 # NEXORA
 ### Operations & Inventory Management Platform
 
+![ChatGPT Feedback](docs/screenshots/chatgpt-feedback.png)
+
 **NEXORA** is a full-stack business operations platform designed for enterprises that need to unify their operations, inventory, and dispatches. It eliminates fragmented spreadsheets by tightly integrating Customer CRM, Inventory Management, and Stock Movements through transaction-safe Sales Challans, governed by strict Role-Based Access Control (RBAC).
 
 **Powered by:** React, TypeScript, Node.js, Express, Prisma, and PostgreSQL.
