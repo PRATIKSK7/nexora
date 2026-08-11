@@ -1,4 +1,4 @@
-# OPSFLOW - Final Submission Checklist
+# NEXORA - Final Submission Checklist
 
 This is the ultimate checklist to verify before zipping and submitting your Full Stack Developer Case Study. Use this to ensure absolutely nothing is missing.
 
@@ -24,8 +24,8 @@ This is the ultimate checklist to verify before zipping and submitting your Full
 - [x] **README.md**: Premium, HR-focused product case study documentation.
 - [x] **.env.example**: Present in both `/backend` and `/frontend` directories.
 - [x] **API Audit / Docs**: `docs/API_REQUIREMENTS_AUDIT.md` verifying the REST API constraints.
-- [x] **Postman Collection**: `postman/OPSFLOW_Case_Study.postman_collection.json` with 24 integrated requests and tests.
-- [x] **Postman Environment**: `postman/OPSFLOW_Local.postman_environment.json`.
+- [x] **Postman Collection**: `postman/NEXORA_Case_Study.postman_collection.json` with 24 integrated requests and tests.
+- [x] **Postman Environment**: `postman/NEXORA_Local.postman_environment.json`.
 - [x] **Postman Guide**: `docs/POSTMAN_GUIDE.md` ready for the evaluator.
 
 ---

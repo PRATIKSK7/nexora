@@ -1,4 +1,4 @@
-# OPSFLOW
+# NEXORA
 ### Full-Stack Operations, Inventory & Sales Management System
 
 > A role-based business operations platform for managing customers, products, inventory, stock movements and sales challans with transaction-safe stock control.
@@ -35,7 +35,7 @@ Many small and medium-sized enterprises (SMEs) struggle with fragmented operatio
 
 This leads to critical operational failures: stock going into negative balances, sales teams selling products that aren't available, warehouse teams losing track of inbound shipments, and finance losing historical pricing data.
 
-**OPSFLOW** solves this by unifying the entire business pipeline into a single, transactional platform. By connecting the Customer CRM directly to Inventory through atomic Sales Challans, and enforcing strict Role-Based Access Control, the platform ensures that the Sales team can only draft what the Warehouse can fulfill, and historical pricing is mathematically preserved forever.
+**NEXORA** solves this by unifying the entire business pipeline into a single, transactional platform. By connecting the Customer CRM directly to Inventory through atomic Sales Challans, and enforcing strict Role-Based Access Control, the platform ensures that the Sales team can only draft what the Warehouse can fulfill, and historical pricing is mathematically preserved forever.
 
 ---
 
@@ -201,7 +201,7 @@ npm run dev
 ```
 
 ### 4. Postman API Testing
-A complete API collection is located in `postman/OPSFLOW_Case_Study.postman_collection.json`. Import this along with the environment file into Postman to run automated tests against the business logic. See `docs/POSTMAN_GUIDE.md` for details.
+A complete API collection is located in `postman/NEXORA_Case_Study.postman_collection.json`. Import this along with the environment file into Postman to run automated tests against the business logic. See `docs/POSTMAN_GUIDE.md` for details.
 
 ---
 
@@ -216,7 +216,7 @@ AI/ML-focused engineering student passionate about building practical software s
 
 ### Engineering Approach
 
-OPSFLOW reflects my approach to full-stack engineering: combining a clean user experience with reliable backend business logic, structured APIs, database relationships, authentication, authorization, and transaction-safe inventory operations.
+NEXORA reflects my approach to full-stack engineering: combining a clean user experience with reliable backend business logic, structured APIs, database relationships, authentication, authorization, and transaction-safe inventory operations.
 
 **GitHub**: [Add GitHub Profile]  
 **LinkedIn**: [Add LinkedIn Profile]  

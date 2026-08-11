@@ -1,4 +1,4 @@
-# OPSFLOW - Screen Recording Guide
+# NEXORA - Screen Recording Guide
 
 **Target Duration:** 10–15 Minutes  
 **Goal:** Demonstrate complete end-to-end functionality of the Full Stack Developer Case Study (Non-Deployment Submission). Focus purely on business workflows, role-based access, and transactional integrity rather than deep code explanations.

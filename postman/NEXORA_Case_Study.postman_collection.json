@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "OPSFLOW Case Study",
-    "description": "Complete Postman collection for the OPSFLOW Operations & Supply Chain backend. Covers Authentication, Customers, Products, Inventory, and Sales Challans.",
+    "name": "NEXORA Case Study",
+    "description": "Complete Postman collection for the NEXORA Operations & Inventory Management Platform backend. Covers Authentication, Customers, Products, Inventory, and Sales Challans.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

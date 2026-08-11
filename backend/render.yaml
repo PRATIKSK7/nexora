@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: opsflow-api
+    name: nexora-api
     env: node
     buildCommand: npm install && npx prisma generate && npx tsc -b
     startCommand: npm run start

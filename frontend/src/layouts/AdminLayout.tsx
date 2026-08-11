@@ -5,7 +5,7 @@ import { LayoutDashboard, Users, Package, FileText, LogOut, Menu, Bell, Plus } f
 import { Button } from '../components/ui/Button';
 import { GlobalSearch } from '../components/GlobalSearch';
 
-// Minimalist Logistics Package/Network Logo for OPSFLOW
+// Minimalist Logistics Package/Network Logo for NEXORA
 const OpsLogo = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-cyan-400">
     <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
@@ -149,11 +149,11 @@ const AdminLayout: React.FC = () => {
                   <OpsLogo />
                 </div>
                 <h1 className="text-xl leading-none font-sans tracking-tight text-white font-bold">
-                  OPSFLOW
+                  NEXORA
                 </h1>
               </div>
               <p className="text-[9px] font-semibold tracking-widest text-slate-400 uppercase">
-                Operations & Supply Chain
+                Operations & Inventory Management Platform
               </p>
             </div>
           </div>

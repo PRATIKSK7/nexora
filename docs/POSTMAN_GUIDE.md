@@ -1,6 +1,6 @@
-# OPSFLOW Case Study - Postman Guide
+# NEXORA Case Study - Postman Guide
 
-This guide explains how to import and test the complete API suite for the OPSFLOW Operations & Supply Chain backend.
+This guide explains how to import and test the complete API suite for the NEXORA Operations & Inventory Management Platform backend.
 
 ## 1. Prerequisites
 1. **Postman**: Install Postman (desktop or web) from [postman.com](https://www.postman.com/).
@@ -11,8 +11,8 @@ This guide explains how to import and test the complete API suite for the OPSFLO
 
 ## 2. Import Files
 In this project's `postman/` directory, you will find two files:
-- `OPSFLOW_Case_Study.postman_collection.json`
-- `OPSFLOW_Local.postman_environment.json`
+- `NEXORA_Case_Study.postman_collection.json`
+- `NEXORA_Local.postman_environment.json`
 
 **To Import:**
 1. Open Postman.
@@ -21,7 +21,7 @@ In this project's `postman/` directory, you will find two files:
 
 ## 3. Environment Setup
 1. In Postman, look at the top right corner for the **Environment Setup** dropdown.
-2. Select **OPSFLOW Local**.
+2. Select **NEXORA Local**.
 3. *Note:* The environment automatically provides `{{baseUrl}}` as `http://localhost:5001` and sets up variables to hold tokens and IDs dynamically during execution.
 
 ## 4. Executing APIs
@@ -45,8 +45,8 @@ The collection is structured sequentially. We highly recommend running the folde
 
 ## 5. Automated Runner Verification
 You can verify the entire suite at once:
-1. Click on the **OPSFLOW Case Study** collection in the left sidebar.
+1. Click on the **NEXORA Case Study** collection in the left sidebar.
 2. Click the **Run** button.
-3. Ensure the environment is set to **OPSFLOW Local**.
-4. Click **Run OPSFLOW Case Study**.
+3. Ensure the environment is set to **NEXORA Local**.
+4. Click **Run NEXORA Case Study**.
 5. All 24 requests and built-in test assertions should pass cleanly.
